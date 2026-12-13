@@ -1,0 +1,10 @@
+# Keep local .NET builds and published executables out of the source tree.
+**/bin/
+**/obj/
+/publish/
+
+# Ignore editor-specific state so local settings stay on each developer's machine.
+.vs/
+.idea/
+*.user
+*.suo
