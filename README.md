@@ -1,7 +1,9 @@
 # Plumb
 ### Guided perspective correction for Windows x64
 
-Open **Plumb.exe**. No installer, sign-in or Photoshop session is required. The Windows app runs locally. The first launch may take a few seconds while the bundled runtime unpacks.
+Download the Windows x64 setup executable from the [latest release](https://github.com/taskscape/Perspective/releases/latest). Run it to install Plumb for your Windows account and open it from the Start menu. The desktop shortcut is optional. Run a newer installer to upgrade in place, or remove Plumb through Windows Settings under Installed apps.
+
+The portable **Plumb.exe** also works on its own. Both editions bundle the runtime and run locally without Photoshop. The first launch may take a few seconds while the runtime unpacks.
 
 ## Learn on the sample
 
@@ -47,3 +49,15 @@ dotnet publish Plumb -c Release -r win-x64 --self-contained true -p:PublishSingl
 ```
 
 The check program exercises the guide solver, inverse mapping, crop coverage, portrait orientation, adjustments and image codecs on a synthetic test scene.
+
+## Building and publishing the installer
+
+On Windows, install the .NET 10 SDK and Inno Setup 6.3 or later. Run the following in PowerShell from the repository root. Supply `-Compiler` with the full path to `ISCC.exe` if it is in a custom location outside PATH.
+
+```powershell
+./installer/build-installer.ps1 -Version 1.0.0
+```
+
+The script writes the setup executable and a SHA-256 checksum to `installer/Output`. Compare the first field of the checksum file to the output of `Get-FileHash` for the downloaded installer.
+
+The [Windows installer workflow](https://github.com/taskscape/Perspective/actions/workflows/publish-installer.yml) runs for every push to `main` and can also be started manually on that branch. It uses `1.0.<run number>` for the app and installer, runs the checks, verifies installation and removal on a hosted Windows runner, then publishes the installer and checksum as workflow artifacts and as a GitHub release tagged `v1.0.<run number>`. A rerun keeps its original version. The installer is unsigned.
